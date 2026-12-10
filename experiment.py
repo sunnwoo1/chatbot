@@ -8,9 +8,9 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from prompts import (
-    GENERAL_PROMPT,
-    BASIC_DEVIL_PROMPT,
-    ENHANCED_DEVIL_PROMPT,
+    SYSTEM_PROMPT_V0 as GENERAL_PROMPT,
+    SYSTEM_PROMPT_V1 as BASIC_DEVIL_PROMPT,
+    SYSTEM_PROMPT_V2 as ENHANCED_DEVIL_PROMPT,
 )
 
 from test_cases import TEST_CASES
@@ -40,7 +40,7 @@ PROMPTS = {
 
 # 3. 실험 범위 설정
 # 처음에는 S01만 테스트
-SELECTED_CASES = ["S01"]
+SELECTED_CASES = list(TEST_CASES.keys())
 
 # 전체 실험 시 위 코드를 아래 코드로 변경
 # SELECTED_CASES = list(TEST_CASES.keys())
