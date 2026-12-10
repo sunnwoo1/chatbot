@@ -18,10 +18,14 @@ PROMPTS = {
 
 load_dotenv()
 
-st.title("My Chatbot")
+st.set_page_config(page_title="Devil's Advocate", layout="centered")
+
+st.title("Devil's Advocate")
+st.caption("Challenge your assumptions. Sharpen your argument.")
+st.divider()
 
 mode = st.sidebar.radio(
-    "Mode",
+    "Conversation mode",
     ("Devil's Advocate", "General AI"),
     key="chat_mode",
 )
@@ -38,8 +42,13 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
+placeholder = (
+    "State a claim you'd like to debate..."
+    if mode == "Devil's Advocate"
+    else "Ask a question or enter a message..."
+)
 # The chat input returns a value only on the run that handles its submission.
-prompt = st.chat_input("Enter your message")
+prompt = st.chat_input(placeholder)
 
 if prompt and prompt.strip():
     user_message = {"role": "user", "content": prompt}
