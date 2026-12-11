@@ -274,9 +274,7 @@ extra_fields = [
     "Evaluation Status",
     "Evaluation Error",
     "AI Failure Tags",
-    "AI Notes",
-    "Human Reviewed",
-    "Human Notes"
+    "AI Notes"
 ] + [f"AI_{m}" for m in METRICS]
 
 fieldnames = list(dict.fromkeys(
@@ -319,7 +317,7 @@ with output_file.open(
         try:
             applicable = APPLICABLE_METRICS[scenario]
             expected = EXPECTED_BEHAVIORS[scenario]
-
+            
             # 버전 이름과 시스템 프롬프트는
             # 평가자에게 직접 전달하지 않음
             judge_input = json.dumps({
@@ -366,7 +364,7 @@ with output_file.open(
                 else:
                     score = evaluation[metric]
 
-                # AI 원본 점수와 최종 점수 분리
+                # AI 점수를 호환용 기본 점수 열에도 기록
                 row[f"AI_{metric}"] = score
                 row[metric] = score
 
@@ -382,7 +380,6 @@ with output_file.open(
 
             row["Judge Model"] = JUDGE_MODEL
             row["Evaluation Status"] = "Success"
-            row["Human Reviewed"] = "No"
 
             success += 1
 
